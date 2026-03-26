@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-insert-test-data
+      author: yakov
+      changes:
+        - insert:
+            tableName: app_user
+            columns:
+              - column: { name: email, value: "admin@test.com" }
+              - column: { name: hash_pass, value: "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EHs" }
+              - column: { name: full_name, value: "Admin User" }
+              - column: { name: user_role, value: "ROLE_ADMIN" }
+        - insert:
+            tableName: app_user
+            columns:
+              - column: { name: email, value: "user@test.com" }
+              - column: { name: hash_pass, value: "$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt6Z5EHs" }
+              - column: { name: full_name, value: "Regular User" }
+              - column: { name: user_role, value: "ROLE_USER" }
